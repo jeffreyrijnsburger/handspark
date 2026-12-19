@@ -54,7 +54,7 @@ def main():
             'cancel': 'Stop the current effect while keeping the camera on',
             'pause': 'Pause gestures while keeping the camera on',
             'resume': 'Resume gesture recognition',
-            'language [nl|en]': 'Read or change the saved UI language',
+            'language [nl|en|zh]': 'Read or change the saved UI language',
             'preview [--resolution 360|540|720] [--fps 15|24|30]': 'Read or change preview quality without starting the camera',
             'output [--resolution 360|540|720]': 'Read or save camera output resolution; applies on next start/restart, fixed 30 fps',
             'on-close [stop|background|tray]': 'Read or save window closing behavior without changing the running camera',

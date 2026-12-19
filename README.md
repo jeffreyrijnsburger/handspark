@@ -14,7 +14,7 @@ gesture mappings and independently written animations. No Apple software or
 proprietary effects are included. This is a community project, unaffiliated with
 Apple, Microsoft, Zoom or OBS.
 
-**Version 0.7.0 · MIT · Linux · Dutch / English**
+**Version 0.7.0 · MIT · Linux · Dutch / English / Simplified Chinese**
 
 Latest ready-to-install build:
 https://github.com/jeffreyrijnsburger/handspark/releases/latest
@@ -35,7 +35,7 @@ Nederlandse uitleg: [README.nl.md](README.nl.md). Agents and automation:
 - Lasers, fireworks, balloons and confetti behind your body using a soft person mask.
 - A native Qt window with a live composited camera preview up to 30 fps.
 - Pause gestures, stop an effect, or stop the camera independently.
-- A Dutch or English interface, including gesture hints and error messages.
+- A Dutch, English or Simplified Chinese interface, including gesture hints and error messages.
   English is the default for new installations; your choice is saved.
 - Local inference. No account, cloud processing, API key or telemetry.
 - A documented CLI with JSON output for scripts and AI agents.
@@ -222,13 +222,14 @@ handspark tray off
 handspark on-close --json
 ```
 
-Choose **Nederlands** or **English** at the bottom of the panel. It updates
+Choose **Nederlands**, **English** or **简体中文** at the bottom of the panel. It updates
 immediately, without restarting the camera, and works even with the camera off.
 You can also use:
 
 ```sh
 handspark language en
 handspark language nl
+handspark language zh
 ```
 
 Preferences are in `~/.config/teams-effects/settings.json`:

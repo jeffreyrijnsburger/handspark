@@ -123,6 +123,15 @@ class TranslationTests(unittest.TestCase):
                 self.assertIn('reaction.' + reaction, MESSAGES[language])
                 self.assertIn('gesture.' + reaction, MESSAGES[language])
 
+    def test_chinese_messages_and_interpolation(self):
+        self.assertEqual(settings.LANGUAGES['zh'], '简体中文')
+        self.assertEqual(MESSAGES['zh'].keys(), MESSAGES['en'].keys())
+        for key, english in MESSAGES['en'].items():
+            fields = [name for _, name, _, _ in Formatter().parse(english) if name]
+            translated = [name for _, name, _, _ in Formatter().parse(MESSAGES['zh'][key]) if name]
+            self.assertCountEqual(fields, translated, key)
+        self.assertIn('爱心', translate('zh', 'hold', reaction=translate('zh', 'reaction.heart')))
+
     def test_unknown_language_falls_back_to_english(self):
         self.assertEqual(translate('fr', 'camera_start'), 'Turn camera on')
         self.assertEqual(translate('en', 'external error {raw}'), 'external error {raw}')
