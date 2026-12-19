@@ -17,7 +17,7 @@ No network API or authentication token is needed to control the local app.
 | `ID` | Shorthand for `react ID` |
 | `pause` / `resume` | Disable / enable automatic gestures, keeping video on |
 | `cancel` | Clear all effects, keeping video on |
-| `language [nl\|en] [--json]` | Read / save the UI language, even offline |
+| `language [nl\|en\|zh] [--json]` | Read / save the UI language, even offline |
 | `preview [--resolution 360\|540\|720] [--fps 15\|24\|30] [--json]` | Read / save preview resolution and frame rate, even offline |
 | `output [--resolution 360\|540\|720] [--json]` | Read / save camera output size; applies on next start/restart, fixed 30 fps |
 | `on-close [stop\|background\|tray] [--json]` | Read / save what × does; default `stop`; `tray` also enables the icon |

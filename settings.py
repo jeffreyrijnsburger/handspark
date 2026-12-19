@@ -9,7 +9,7 @@ SETTINGS_PATH = Path.home() / '.config/teams-effects/settings.json'
 DEFAULTS = {'automatic': True, 'depth': True, 'language': 'en',
             'preview_resolution': 360, 'preview_fps': 30, 'output_resolution': 360,
             'close_action': 'stop', 'tray_enabled': True, 'start_in_tray': True}
-LANGUAGES = {'en': 'English', 'nl': 'Nederlands'}
+LANGUAGES = {'en': 'English', 'nl': 'Nederlands', 'zh': '简体中文'}
 CLOSE_ACTIONS = ('stop', 'background', 'tray')
 PREVIEW_RESOLUTIONS = (360, 540, 720)
 PREVIEW_FPS = (15, 24, 30)
@@ -45,7 +45,7 @@ def update_settings(**updates):
             raise ValueError(f'Unknown setting: {key}')
         if key == 'language':
             if not isinstance(value, str) or value not in LANGUAGES:
-                raise ValueError('Supported languages: nl, en')
+                raise ValueError('Supported languages: nl, en, zh')
         elif key == 'close_action':
             if not isinstance(value, str) or value not in CLOSE_ACTIONS:
                 raise ValueError('Supported close actions: stop, background, tray')
