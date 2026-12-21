@@ -15,10 +15,14 @@ def _distance(a, b):
 
 
 def _valid(points):
-    return (len(points) == 21
-            and all(len(p) >= 2 for p in points)
-            and all(math.isfinite(v) for p in points for v in p[:2])
-            and _distance(points[5], points[17]) >= 0.005)
+    try:
+        return (len(points) == 21
+                and all(len(p) >= 2 for p in points)
+                and all(math.isfinite(v) for p in points for v in p[:2])
+                and _distance(points[5], points[17]) >= 0.005)
+    except (TypeError, OverflowError):
+        # An incomplete track must not prevent processing the other hand.
+        return False
 
 
 def _curled(points, pip, tip):
