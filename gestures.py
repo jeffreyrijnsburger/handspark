@@ -300,6 +300,9 @@ class ReactionTrigger:
                 self.armed = True
                 self.require_release = False
             return None
+        # Tracking can resume before another blank frame expires the candidate.
+        if self.released_since is not None and now - self.released_since > self.dropout_grace:
+            self.reset_candidate()
         self.released_since = None
         if self.held_since is None or self.held_gesture != gesture:
             self.held_since = now

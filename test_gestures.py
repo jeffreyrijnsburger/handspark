@@ -390,6 +390,17 @@ class GestureTests(unittest.TestCase):
         self.assertIsNone(trigger.update(None, 0.3))
         self.assertEqual(trigger.update('lasers', 0.5), 'lasers')
 
+    def test_tracking_resumes_after_grace_without_another_blank_frame(self):
+        trigger = ReactionTrigger()
+        trigger.update('lasers', 0)
+        trigger.update('lasers', 0.15)
+        trigger.update(None, 0.2)
+        # The next frame already has a hand, but tracking was lost for 300 ms.
+        self.assertIsNone(trigger.update('lasers', 0.5))
+        self.assertEqual(trigger.progress(0.5), 0)
+        self.assertIsNone(trigger.update('lasers', 0.7))
+        self.assertEqual(trigger.update('lasers', 1.0), 'lasers')
+
     def test_stale_observations_do_not_count_as_a_hold(self):
         trigger = ReactionTrigger()
         trigger.update('lasers', 0)
