@@ -351,6 +351,17 @@ class GestureTests(unittest.TestCase):
             with self.subTest(extended=extended):
                 self.assertEqual(is_horns(hand(extended)), extended == (True, False, False, True))
 
+    def test_incomplete_tracks_do_not_mask_a_valid_thumb(self):
+        for point in (None, [None, 0.4], ['missing', 0.4]):
+            with self.subTest(point=point):
+                broken = hand()
+                broken[8] = point
+                self.assertIsNone(classify([broken]))
+                hands = [broken, thumbs_up()]
+                self.assertEqual(classify(hands), 'thumbs_up')
+                self.assertEqual(reaction_anchor('thumbs_up', hands),
+                                 reaction_anchor('thumbs_up', hands[1:]))
+
     def test_invalid_landmarks(self):
         self.assertFalse(is_horns([]))
         self.assertFalse(is_horns([[0, 0]] * 21))
